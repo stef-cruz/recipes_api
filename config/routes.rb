@@ -7,4 +7,12 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  namespace :api do
+    namespace :v1 do
+      # GET /api/v1/categories?c=Seafood
+      resources :categories, only: [:index]
+    end
+  end
+
 end
