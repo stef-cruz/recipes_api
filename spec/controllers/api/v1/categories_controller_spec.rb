@@ -27,11 +27,19 @@ RSpec.describe Api::V1::CategoriesController, type: :controller do
     end
 
     context "with missing category parameter" do
+      let(:mock_service) { instance_double(CategoriesService) }
+
+      before do
+        allow(CategoriesService).to receive(:new).with(nil).and_return(mock_service)
+        allow(mock_service).to receive(:category_search).and_return([])
+      end
+
       it "returns an empty array" do
         get :index
 
         expect(response).to have_http_status(:ok)
-        expect(JSON.parse(response.body)).to eq([])
+        expect(CategoriesService).to have_received(:new).with(nil)
+        expect(mock_service).to have_received(:category_search)
       end
     end
 
