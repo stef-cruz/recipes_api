@@ -1,15 +1,32 @@
 # frozen_string_literal: true
 
-require "httparty"
+require "faraday"
+require "faraday/retry"
+require "json"
 
 class MealDbClient
-  include HTTParty
-  base_uri "https://www.themealdb.com/api/json/v1/1/"
+  BASE_URI = "https://www.themealdb.com/api/json/v1/1"
 
   def search_by_category(category)
-    response = self.class.get("/filter.php?c=#{category}")
+    response = connection.get("filter.php", { c: category })
     return nil unless response.success?
 
-    response.parsed_response["meals"]
+    parsed_response = JSON.parse(response.body)
+    parsed_response["meals"]
+  rescue Faraday::Error
+    nil
+  end
+
+  private
+
+  def connection
+    @connection ||= Faraday.new(url: BASE_URI) do |f|
+      f.request :url_encoded
+      f.request :retry, max: 3, interval: 0.05, backoff_factor: 2
+      f.response :raise_error
+      f.adapter Faraday.default_adapter
+      f.options.timeout = 10
+      f.options.open_timeout = 5
+    end
   end
 end

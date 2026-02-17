@@ -23,7 +23,8 @@ RSpec.describe MealDbClient do
       }
 
       before do
-        stub_request(:get, "https://www.themealdb.com/api/json/v1/1/filter.php?c=#{category}")
+        stub_request(:get, "https://www.themealdb.com/api/json/v1/1/filter.php")
+          .with(query: { "c" => category })
           .to_return(status: 200, body: response_body.to_json, headers: { "Content-Type" => "application/json" })
       end
 
@@ -41,7 +42,8 @@ RSpec.describe MealDbClient do
       let(:category) { "InvalidCategory" }
 
       before do
-        stub_request(:get, "https://www.themealdb.com/api/json/v1/1/filter.php?c=#{category}")
+        stub_request(:get, "https://www.themealdb.com/api/json/v1/1/filter.php")
+          .with(query: { "c" => category })
           .to_return(status: 404, body: '{"meals": null}', headers: { "Content-Type" => "application/json" })
       end
 
@@ -57,7 +59,8 @@ RSpec.describe MealDbClient do
       let(:response_body) { { "meals" => nil } }
 
       before do
-        stub_request(:get, "https://www.themealdb.com/api/json/v1/1/filter.php?c=#{category}")
+        stub_request(:get, "https://www.themealdb.com/api/json/v1/1/filter.php")
+          .with(query: { "c" => category })
           .to_return(status: 200, body: response_body.to_json, headers: { "Content-Type" => "application/json" })
       end
 
