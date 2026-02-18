@@ -7,12 +7,22 @@ require "json"
 class MealDbClient
   BASE_URI = "https://www.themealdb.com/api/json/v1/1"
 
-  def search_by_category(category)
+  def search(category:)
     response = connection.get("filter.php", { c: category })
     return nil unless response.success?
 
     parsed_response = JSON.parse(response.body)
     parsed_response["meals"]
+  rescue Faraday::Error
+    nil
+  end
+
+  def categories
+    response = connection.get("categories.php")
+    return nil unless response.success?
+
+    parsed_response = JSON.parse(response.body)
+    parsed_response["categories"]
   rescue Faraday::Error
     nil
   end

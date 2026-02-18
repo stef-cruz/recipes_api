@@ -4,18 +4,25 @@ module Api
   module V1
     class CategoriesController < ApplicationController
       def index
-        category = params[:c] || params[:category]
-        service = CategoriesService.new(category)
-        categories = service.category_search
+        categories, serializer = if category_param.present?
+                                   [service.search, MealSerializer]
+                                 else
+                                   [service.list, CategorySerializer]
+                                 end
 
-        render json: categories, each_serializer: CategorySerializer, status: :ok
+        render json: categories, each_serializer: serializer, status: :ok
       end
 
       private
 
-      def category_params
-        params.permit(:category)
+      def category_param
+        params.permit(:category)[:category]
       end
+
+      def service
+        @service ||= CategoriesService.new(category_param)
+      end
+
     end
   end
 end
