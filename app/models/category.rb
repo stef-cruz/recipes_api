@@ -8,7 +8,6 @@ class Category
   def initialize(attrs = {})
     @id = attrs[:idCategory]
     @name = attrs[:strCategory]
-    @meal = attrs[:strMeal]
     @thumbnail = attrs[:strCategoryThumb]
     @description = attrs[:strCategoryDescription]
   end
