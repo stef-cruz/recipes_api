@@ -27,6 +27,16 @@ class MealDbClient
     nil
   end
 
+  def recipe(id:)
+    response = connection.get("lookup.php", { i: id })
+    return nil unless response.success?
+
+    parsed_response = JSON.parse(response.body)
+    parsed_response["meals"]
+  rescue Faraday::Error
+    nil
+  end
+
   private
 
   def connection

@@ -12,8 +12,10 @@ Rails.application.routes.draw do
     namespace :v1 do
       # GET /api/v1/categories - List all categories
       # GET /api/v1/categories?category=Seafood - Search meals by category
-      resources :categories, only: [:index]
+      resources :categories, only: [ :index ]
+
+      # GET /api/v1/recipes/:id - Get recipe details by ID
+      resources :recipes, only: [ :show ]
     end
   end
-
 end
