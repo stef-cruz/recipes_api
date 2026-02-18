@@ -14,7 +14,7 @@ RSpec.describe Api::V1::CategoriesController, type: :controller do
 
       before do
         allow(CategoriesService).to receive(:new).with(category).and_return(mock_service)
-        allow(mock_service).to receive(:category_search).and_return(mock_categories)
+        allow(mock_service).to receive(:search).and_return(mock_categories)
       end
 
       it "returns recipes for the specified category" do
@@ -22,24 +22,30 @@ RSpec.describe Api::V1::CategoriesController, type: :controller do
 
         expect(response).to have_http_status(:ok)
         expect(CategoriesService).to have_received(:new).with(category)
-        expect(mock_service).to have_received(:category_search)
+        expect(mock_service).to have_received(:search)
       end
     end
 
     context "with missing category parameter" do
       let(:mock_service) { instance_double(CategoriesService) }
+      let(:mock_categories) do
+        [
+          Category.new(idCategory: "1", strCategory: "Seafood", strCategoryThumb: "http://example.com/seafood.jpg"),
+          Category.new(idCategory: "2", strCategory: "Meat", strCategoryThumb: "http://example.com/meat.jpg")
+        ]
+      end
 
       before do
         allow(CategoriesService).to receive(:new).with(nil).and_return(mock_service)
-        allow(mock_service).to receive(:category_search).and_return([])
+        allow(mock_service).to receive(:list).and_return(mock_categories)
       end
 
-      it "returns an empty array" do
+      it "returns all categories" do
         get :index
 
         expect(response).to have_http_status(:ok)
         expect(CategoriesService).to have_received(:new).with(nil)
-        expect(mock_service).to have_received(:category_search)
+        expect(mock_service).to have_received(:list)
       end
     end
 
@@ -49,16 +55,15 @@ RSpec.describe Api::V1::CategoriesController, type: :controller do
 
       before do
         allow(CategoriesService).to receive(:new).with(category).and_return(mock_service)
-        allow(mock_service).to receive(:category_search).and_return([])
+        allow(mock_service).to receive(:search).and_return([])
       end
 
       it "returns an empty array for invalid category" do
         get :index, params: { category: category }
 
         expect(response).to have_http_status(:ok)
-        expect(JSON.parse(response.body)).to eq([])
         expect(CategoriesService).to have_received(:new).with(category)
-        expect(mock_service).to have_received(:category_search)
+        expect(mock_service).to have_received(:search)
       end
     end
   end

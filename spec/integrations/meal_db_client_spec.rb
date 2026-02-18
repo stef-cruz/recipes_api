@@ -29,7 +29,7 @@ RSpec.describe MealDbClient do
       end
 
       it "returns meals for a valid category" do
-        result = MealDbClient.new.search_by_category(category)
+        result = MealDbClient.new.search(category: category)
 
         expect(result).not_to be_nil
         expect(result.length).to eq(2)
@@ -48,7 +48,7 @@ RSpec.describe MealDbClient do
       end
 
       it "returns nil on failed request" do
-        result = MealDbClient.new.search_by_category(category)
+        result = MealDbClient.new.search(category: category)
 
         expect(result).to be_nil
       end
@@ -65,7 +65,7 @@ RSpec.describe MealDbClient do
       end
 
       it "returns nil when meals response is null" do
-        result = MealDbClient.new.search_by_category(category)
+        result = MealDbClient.new.search(category: category)
 
         expect(result).to be_nil
       end
