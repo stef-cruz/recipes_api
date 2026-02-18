@@ -66,5 +66,54 @@ RSpec.describe Api::V1::CategoriesController, type: :controller do
         expect(mock_service).to have_received(:search)
       end
     end
+
+    context "when service raises Faraday::Error during search" do
+      let(:category) { "Seafood" }
+      let(:mock_service) { instance_double(CategoriesService) }
+
+      before do
+        allow(CategoriesService).to receive(:new).with(category).and_return(mock_service)
+        allow(mock_service).to receive(:search).and_raise(Faraday::Error, "Connection timeout")
+      end
+
+      it "rescues the error and returns 500 status" do
+        get :index, params: { category: category }
+
+        expect(response).to have_http_status(:internal_server_error)
+        expect(JSON.parse(response.body)).to eq({ "error" => "API Error" })
+      end
+    end
+
+    context "when service raises Faraday::Error during list" do
+      let(:mock_service) { instance_double(CategoriesService) }
+
+      before do
+        allow(CategoriesService).to receive(:new).with(nil).and_return(mock_service)
+        allow(mock_service).to receive(:list).and_raise(Faraday::Error, "API unavailable")
+      end
+
+      it "rescues the error and returns 500 status" do
+        get :index
+
+        expect(response).to have_http_status(:internal_server_error)
+        expect(JSON.parse(response.body)).to eq({ "error" => "API Error" })
+      end
+    end
+
+    context "when category parameter filtering" do
+      let(:category) { "Seafood" }
+      let(:mock_service) { instance_double(CategoriesService) }
+
+      before do
+        allow(CategoriesService).to receive(:new).with(category).and_return(mock_service)
+        allow(mock_service).to receive(:search).and_return([])
+      end
+
+      it "filters malicious parameters" do
+        get :index, params: { category: category, admin: "true", token: "secret" }
+
+        expect(CategoriesService).to have_received(:new).with(category)
+      end
+    end
   end
 end
