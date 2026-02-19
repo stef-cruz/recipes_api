@@ -3,8 +3,10 @@
 This API provides recipes to users.
 
 ## Table of Contents
-- [Endpoints](#endpoints)
-- [Serializer](#serializer)
+- [Features](#features)
+  - [Endpoints](#endpoints)
+  - [Fields](#fields)
+  - [Optimisation considerations](#optimisation-considerations)
 - [Tests](#tests)
 - [Project Structure](#project-structure)
 - [Local Setup Instructions](#local-setup-instructions)
@@ -98,7 +100,7 @@ Run `rbenv local 3.2.2` to set the Ruby version for this project.
 
 1. **Clone the repository**
    ```bash
-   git clone <recipes_api>
+   git clone <git@github.com:stef-cruz/recipes_api.git>
    cd recipes_api
    ```
 
@@ -137,8 +139,7 @@ Run `rbenv local 3.2.2` to set the Ruby version for this project.
 ### Future Improvements
 - Latency & availability improvements: 
   - Implement caching for API responses to improve performance and reduce the number of requests to the MealDB
-  - Implement pagination for the categories
 - Security:
   - Add authentication and authorisation to restrict access to certain endpoints
 - User Experience:
-  - Add front end to consume the API and display recipes to users
+  - Add front end to consume the API and display recipes to users or use Swagger
