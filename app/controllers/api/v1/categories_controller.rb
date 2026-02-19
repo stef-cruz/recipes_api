@@ -11,7 +11,7 @@ module Api
              [ service.list, CategorySerializer ]
           end
 
-        render json: categories, each_serializer: serializer, status: :ok
+        render json: paginated_response(categories, serializer), status: :ok
       rescue Faraday::Error => e
         Rails.logger.error("Recipe API Error: #{e.message}")
         render json: { error: "API Error" }, status: :internal_server_error
@@ -24,7 +24,7 @@ module Api
       end
 
       def service
-        @service ||= CategoriesService.new(category_param)
+        @service ||= CategoriesService.new(category_param, page: page_param, per_page: per_page_param)
       end
     end
   end
