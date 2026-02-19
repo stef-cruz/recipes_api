@@ -91,8 +91,8 @@ app/
 ### Local Setup Instructions
 
 #### Prerequisites
-- Ruby 3.2.2 (managed with rbenv)
-Run `rbenv local 3.2.2` to set the Ruby version for this project.
+- Ruby 3.3.7 (managed with rbenv)
+Run `rbenv local 3.3.7` to set the Ruby version for this project.
 
 - PostgreSQL 15 (or later)
 
@@ -142,5 +142,5 @@ Run `rbenv local 3.2.2` to set the Ruby version for this project.
 - Security:
   - Add authentication and authorisation to restrict access to certain endpoints
 - User Experience:
-  - Add front end to consume the API and display recipes to users or use Swagger
-- Fix git CI errors
+  - Add front end to consume the API and display recipes to users or use Swagger  
+- ~~Fix git CI errors~~
