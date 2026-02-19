@@ -143,3 +143,4 @@ Run `rbenv local 3.2.2` to set the Ruby version for this project.
   - Add authentication and authorisation to restrict access to certain endpoints
 - User Experience:
   - Add front end to consume the API and display recipes to users or use Swagger
+- Fix git CI errors
