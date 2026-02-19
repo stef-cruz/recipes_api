@@ -14,7 +14,7 @@ rescue ActiveRecord::ConnectionNotEstablished, ActiveRecord::PendingMigrationErr
 end
 
 RSpec.configure do |config|
-  config.fixture_paths = ["#{::Rails.root}/spec/fixtures"]
+  config.fixture_paths = [ "#{::Rails.root}/spec/fixtures" ]
 
   # Disable transactional fixtures for integration tests (they don't need the database)
   # Enable it only for model/controller specs that inherit from ActiveRecord
@@ -32,4 +32,3 @@ RSpec.configure do |config|
     end
   end
 end
-
